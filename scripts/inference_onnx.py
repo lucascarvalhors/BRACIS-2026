@@ -24,6 +24,11 @@ CONFIG_MAP = {
         "input_1": "data_samples/inputs/X_time_test_CNNKAN_KD_V3.npy",
         "input_2": "data_samples/inputs/X_freq_test_CNNKAN_KD_V3.npy" # Usa 2 inputs (Híbrido)
     },
+    "cnn_kan_interpretbility": {
+    "model": "models/cnn_kan_interpretability/model_CNN_KAN_MAFAULDA_V1.onnx",
+    "input_1": "data_samples/inputs/X_time_test_CNNKAN_V1.npy",
+    "input_2": "data_samples/inputs/X_freq_test_CNNKAN_V1.npy"  # Híbrido
+    },
     "mobilenet_v3_standard": {
         "model": "models/mobilenet_v3_standard/model_MobileNetV3_1D_Jetson.onnx",
         "input_1": "data_samples/inputs/X_time_test_sample_MNV3_1D.npy",
