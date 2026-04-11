@@ -8,23 +8,28 @@ Este repositório contém os modelos e scripts de inferência desenvolvidos para
 ```text
 ├── data_samples/                    # Amostras para teste de inferência
 │   ├── inputs/                      # Sinais de entrada (Tempo e Frequência)
-│   │   ├── X_freq_test_CNNKAN_KD_V3.npy
+│   │   ├── X_freq_test_CNN_KAN_KD_V3.npy
+│   │   ├── X_freq_test_CNNKAN_V1.npy
 │   │   ├── X_freq_test_CNNKAN_V2.npy
 │   │   ├── X_freq_test_sample_CNN_Otimizada.npy
 │   │   ├── X_freq_test_sample_MNV3_1D.npy
 │   │   ├── X_test_sample.npy
 │   │   ├── X_time_test_CNNKAN_KD_V3.npy
+│   │   ├── X_time_test_CNNKAN_V1.npy
 │   │   ├── X_time_test_CNNKAN_V2.npy
 │   │   ├── X_time_test_sample_CNN_Otimizada.npy
 │   │   └── X_time_test_sample_MNV3_1D.npy
 │   └── labels/                      # Classes reais (Ground truth)
 │       ├── y_test_CNNKAN_KD_V3.npy
+│       ├── y_test_CNNKAN_V1.npy
 │       ├── y_test_CNNKAN_V2.npy
 │       ├── y_test_sample_CNN_Otimizada.npy
 │       └── y_test_sample_MNV3_1D.npy
 │
 ├── models/                          # Pesos dos modelos treinados
-│   ├── cnn_kan_interpretability/    # CNN-KAN + SHAP & Grad-CAM
+│   ├── cnn_kan_interpretability/    # CNN-KAN + SHAP & Grad-CAM (V1)
+│   │   ├── model_CNN_KAN_MAFAULDA_V1.h5
+│   │   └── model_CNN_KAN_MAFAULDA_V1.onnx
 │   ├── cnn_kan_kd/                  # CNN-KAN + Knowledge Distillation (V3)
 │   │   ├── model_CNN_KAN_Student_KD_MAFAULDA_V3.h5
 │   │   ├── model_CNN_KAN_Student_KD_MAFAULDA_V3.onnx
@@ -35,7 +40,7 @@ Este repositório contém os modelos e scripts de inferência desenvolvidos para
 │   ├── cnn_original/                # Baseline: CNN Original v3
 │   │   ├── modelo_CNN_original_v3.h5
 │   │   └── modelo_CNN_original_v3.onnx
-│   ├── mobilenet_v3_kan/            # MobileNetV3 + KAN
+│   ├── mobilenet_v3_kan/            # MobileNetV3 + KAN (V2)
 │   │   ├── model_CNN_KAN_MAFAULDA_V2.h5
 │   │   └── model_CNN_KAN_MAFAULDA_V2.onnx
 │   └── mobilenet_v3_standard/       # MobileNetV3Large (Jetson Friendly)
@@ -43,24 +48,23 @@ Este repositório contém os modelos e scripts de inferência desenvolvidos para
 │       └── model_MobileNetV3_1D_Jetson.onnx
 │
 ├── scripts/                         # Automação e inferência
-│   ├── inference_onnx.py            # Script principal de inferência (ONNX Runtime)
-│   └── benchmark_jetson.py          # Medição de latência e consumo na Jetson
+│   └── inference_onnx.py            # Script principal de inferência (ONNX Runtime)
 │
-├── requirements.txt                 # Dependências do projeto (ex: onnxruntime-gpu)
-└── README.md                        # Esta documentação
+├── README.md                        # Esta documentação
 
 ```
 ## Compatibilidade de Modelos e Dados
 
 Para garantir que a inferência funcione corretamente na Jetson Nano, utilize os pares de arquivos (Modelo + Input) conforme a tabela abaixo:
 
-| Task / Modelo | Arquivo ONNX (em `./models`) | Input Necessário (em `./data_samples/inputs`) | Domínio |
-| :--- | :--- | :--- | :--- |
-| **CNN Original** | `modelo_CNN_original_v3.onnx` | `X_test_sample.npy` | Tempo |
-| **CNN Otimizada** | `model_edge_CNN_otimizada_V5.onnx` | `X_time_test_sample_CNN_Otimizada.npy` | Tempo |
-| **CNN-KAN KD** | `model_CNN_KAN_Student_KD_MAFAULDA_V3.onnx` | `X_time_test_CNNKAN_KD_V3.npy` & `X_freq_test_CNNKAN_KD_V3.npy` | Híbrido |
-| **MobileNetV3 Standard** | `model_MobileNetV3_1D_Jetson.onnx` | `X_time_test_sample_MNV3_1D.npy` | Tempo |
-| **MobileNetV3 KAN** | `model_CNN_KAN_MAFAULDA_V2.onnx` | `X_time_test_CNNKAN_V2.npy` & `X_freq_test_CNNKAN_V2.npy` | Híbrido |
+| Task / Modelo                  | Arquivo ONNX (em `./models`)               | Input Necessário (em `./data_samples/inputs`)                                      | Domínio   |
+| :----------------------------- | :----------------------------------------- | :--------------------------------------------------------------------------------- | :-------- |
+| **CNN Original**               | `modelo_CNN_original_v3.onnx`               | `X_test_sample.npy`                                                                | Tempo     |
+| **CNN Otimizada (V5)**         | `model_edge_CNN_otimizada_V5.onnx`          | `X_time_test_sample_CNN_Otimizada.npy`                                             | Tempo     |
+| **CNN-KAN Interpretável (V1)** | `model_CNN_KAN_MAFAULDA_V1.onnx`            | `X_time_test_CNNKAN_V1.npy` & `X_freq_test_CNNKAN_V1.npy`                           | Híbrido   |
+| **CNN-KAN KD (Student V3)**    | `model_CNN_KAN_Student_KD_MAFAULDA_V3.onnx` | `X_time_test_CNNKAN_KD_V3.npy` & `X_freq_test_CNNKAN_KD_V3.npy`                     | Híbrido   |
+| **MobileNetV3 Standard**       | `model_MobileNetV3_1D_Jetson.onnx`          | `X_time_test_sample_MNV3_1D.npy`                                                    | Tempo     |
+| **MobileNetV3 + KAN (V2)**     | `model_CNN_KAN_MAFAULDA_V2.onnx`            | `X_time_test_CNNKAN_V2.npy` & `X_freq_test_CNNKAN_V2.npy`                           | Híbrido   |
 
 
 ## Compatibilidade de Modelos e Dados
@@ -84,6 +88,7 @@ python scripts/inference_onnx.py --task <NOME_DA_TASK>
 * `cnn_original`
 * `cnn_optimized`
 * `cnn_kan_kd`
+* `cnn_kan_interpretability`
 * `mobilenet_v3_standard`
 * `mobilenet_v3_kan`
 
