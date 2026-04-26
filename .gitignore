@@ -1,0 +1,31 @@
+# Claude / IDE
+.claude/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TensorRT cache (regenerated on build)
+trt_cache/
+*.engine.tmp
+
+# Quantized intermediate (regenerated)
+models/**/quantized/
+
+# Logs / temp
+*.log
+*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
