@@ -1,0 +1,80 @@
+{
+  "task": "cnn_original",
+  "family": "baseline",
+  "config": "trt_engine_int8",
+  "backend": "trt_engine",
+  "precision": "int8",
+  "provider": "",
+  "description": "trtexec engine INT8 (com cache calib)",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "model": {
+    "onnx_file": "modelo_CNN_original_v3_int8.engine",
+    "size_bytes": 4538500,
+    "size_mb": 4.5385,
+    "n_params": null,
+    "engine": true
+  },
+  "cold_start_ms": 332.135433,
+  "latency": {
+    "n": 100,
+    "mean_ms": 2.6268458600000004,
+    "std_ms": 0.34534015399497514,
+    "min_ms": 2.377299,
+    "max_ms": 3.392309,
+    "p50_ms": 2.424942,
+    "p90_ms": 3.250742,
+    "p95_ms": 3.3198575,
+    "p99_ms": 3.3845771,
+    "p999_ms": 3.39153581,
+    "jitter_p99_p50_ms": 0.9596350999999999,
+    "fps": 380.68468927978887
+  },
+  "throughput": {
+    "fps": 380.68468927978887,
+    "samples_per_s": 380.68468927978887
+  },
+  "resources": {
+    "n_samples": 5,
+    "duration_s": 0.0004329681396484375,
+    "power_mw_mean": 5485.6,
+    "power_mw_peak": 5677.0,
+    "power_mw_min": 5308.0,
+    "power_mw_p95": 5663.0,
+    "power_mw_avg_reported": 5526.8,
+    "cpu_pct_mean": 7.833333333333333,
+    "cpu_pct_peak": 18.0,
+    "gpu_pct_mean": 24.8,
+    "gpu_pct_peak": 52.0,
+    "ram_mb_mean": 2873.6,
+    "ram_mb_peak": 2874.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 48.281,
+      "soc2": 47.875,
+      "gpu": 47.656,
+      "tj": 48.875,
+      "soc1": 48.875,
+      "soc0": 48.062
+    },
+    "temp_avg_C": {
+      "cpu": 47.97625,
+      "soc2": 47.7248,
+      "gpu": 47.5434,
+      "tj": 48.7684,
+      "soc1": 48.76220000000001,
+      "soc0": 48.022999999999996
+    }
+  },
+  "energy_per_inference_mJ": 14.409825649616005,
+  "fps_per_watt": 69.39709225605017,
+  "accuracy": null,
+  "status": "ok"
+}

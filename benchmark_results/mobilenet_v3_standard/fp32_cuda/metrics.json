@@ -1,0 +1,103 @@
+{
+  "task": "mobilenet_v3_standard",
+  "family": "mobilenet",
+  "config": "fp32_cuda",
+  "backend": "ort",
+  "precision": "fp32",
+  "provider": "cuda",
+  "description": "ONNX FP32 + CUDAExecutionProvider",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "ort_actual_provider": "CUDAExecutionProvider",
+  "model": {
+    "onnx_file": "model_MobileNetV3_1D_Jetson.onnx",
+    "size_bytes": 3965033,
+    "size_mb": 3.965033,
+    "n_params": 973049,
+    "weight_dtype_dominant": "float32",
+    "ir_version": 7,
+    "opset": [
+      [
+        "ai.onnx",
+        13
+      ],
+      [
+        "ai.onnx.ml",
+        2
+      ]
+    ],
+    "macs": 130430591,
+    "flops": 260861182,
+    "macs_M": 130.431,
+    "flops_M": 260.861
+  },
+  "cold_start_ms": 349.949009,
+  "latency": {
+    "n": 100,
+    "mean_ms": 5.627887449999999,
+    "std_ms": 0.6746948580296906,
+    "min_ms": 5.078731,
+    "max_ms": 7.649842,
+    "p50_ms": 5.309865,
+    "p90_ms": 6.0789816000000005,
+    "p95_ms": 7.6330074,
+    "p99_ms": 7.64616613,
+    "p999_ms": 7.649474413,
+    "jitter_p99_p50_ms": 2.33630113,
+    "fps": 177.6865669195286
+  },
+  "throughput": {
+    "fps": 177.6865669195286,
+    "samples_per_s": 177.6865669195286
+  },
+  "resources": {
+    "n_samples": 9,
+    "duration_s": 0.0009088516235351562,
+    "power_mw_mean": 6142.333333333333,
+    "power_mw_peak": 7045.0,
+    "power_mw_min": 5418.0,
+    "power_mw_p95": 6966.2,
+    "power_mw_avg_reported": 5798.111111111111,
+    "cpu_pct_mean": 11.537037037037038,
+    "cpu_pct_peak": 18.166666666666668,
+    "gpu_pct_mean": 61.111111111111114,
+    "gpu_pct_peak": 91.0,
+    "ram_mb_mean": 3909.0,
+    "ram_mb_peak": 3909.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 50.906,
+      "soc2": 50.468,
+      "soc0": 50.75,
+      "gpu": 50.781,
+      "tj": 51.468,
+      "soc1": 51.468
+    },
+    "temp_avg_C": {
+      "cpu": 50.68355555555556,
+      "soc2": 50.312222222222225,
+      "soc0": 50.56922222222222,
+      "gpu": 50.45455555555555,
+      "tj": 51.36066666666667,
+      "soc1": 51.35366666666667
+    }
+  },
+  "energy_per_inference_mJ": 34.568360680383336,
+  "fps_per_watt": 28.92818694082519,
+  "accuracy": {
+    "accuracy_top1": 0.996,
+    "accuracy_top3": 1.0,
+    "f1_macro": 0.9958545936668339,
+    "f1_weighted": 0.996010991249792,
+    "precision_macro": 0.9957425938706133,
+    "recall_macro": 0.9960628514684912
+  },
+  "status": "ok"
+}

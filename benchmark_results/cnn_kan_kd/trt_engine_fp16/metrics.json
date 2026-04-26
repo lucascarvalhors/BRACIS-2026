@@ -1,0 +1,87 @@
+{
+  "task": "cnn_kan_kd",
+  "family": "kan",
+  "config": "trt_engine_fp16",
+  "backend": "trt_engine",
+  "precision": "fp16",
+  "provider": "",
+  "description": "trtexec engine FP16 (standalone)",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "model": {
+    "onnx_file": "model_CNN_KAN_Student_KD_MAFAULDA_V3_fp16.engine",
+    "size_bytes": 3533372,
+    "size_mb": 3.533372,
+    "n_params": null,
+    "engine": true
+  },
+  "cold_start_ms": 59.275356,
+  "latency": {
+    "n": 100,
+    "mean_ms": 7.046112220000001,
+    "std_ms": 0.09901391517312455,
+    "min_ms": 6.936677,
+    "max_ms": 7.406563,
+    "p50_ms": 7.0141860000000005,
+    "p90_ms": 7.166909,
+    "p95_ms": 7.260928450000001,
+    "p99_ms": 7.40554924,
+    "p999_ms": 7.406461624,
+    "jitter_p99_p50_ms": 0.39136323999999956,
+    "fps": 141.92223580566247
+  },
+  "throughput": {
+    "fps": 141.92223580566247,
+    "samples_per_s": 141.92223580566247
+  },
+  "resources": {
+    "n_samples": 10,
+    "duration_s": 0.0010907649993896484,
+    "power_mw_mean": 5651.4,
+    "power_mw_peak": 5904.0,
+    "power_mw_min": 5379.0,
+    "power_mw_p95": 5886.0,
+    "power_mw_avg_reported": 5580.0,
+    "cpu_pct_mean": 10.433333333333334,
+    "cpu_pct_peak": 16.333333333333332,
+    "gpu_pct_mean": 47.3,
+    "gpu_pct_peak": 64.0,
+    "ram_mb_mean": 3878.0,
+    "ram_mb_peak": 3878.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 49.812,
+      "soc2": 49.531,
+      "soc0": 49.906,
+      "gpu": 49.625,
+      "tj": 50.625,
+      "soc1": 50.5
+    },
+    "temp_avg_C": {
+      "cpu": 49.643299999999996,
+      "soc2": 49.4465,
+      "soc0": 49.818999999999996,
+      "gpu": 49.3935,
+      "tj": 50.471500000000006,
+      "soc1": 50.4495
+    }
+  },
+  "energy_per_inference_mJ": 39.82039860010801,
+  "fps_per_watt": 25.112757158520452,
+  "accuracy": {
+    "accuracy_top1": 0.947,
+    "accuracy_top3": 0.999,
+    "f1_macro": 0.9457006726182193,
+    "f1_weighted": 0.9473641877655555,
+    "precision_macro": 0.9476807348710352,
+    "recall_macro": 0.9460657616485063
+  },
+  "status": "ok"
+}

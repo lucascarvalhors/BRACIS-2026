@@ -1,0 +1,96 @@
+{
+  "task": "cnn_original",
+  "family": "baseline",
+  "config": "fp32_cuda",
+  "backend": "ort",
+  "precision": "fp32",
+  "provider": "cuda",
+  "description": "ONNX FP32 + CUDAExecutionProvider",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "ort_actual_provider": "CUDAExecutionProvider",
+  "model": {
+    "onnx_file": "modelo_CNN_original_v3.onnx",
+    "size_bytes": 4271693,
+    "size_mb": 4.271693,
+    "n_params": 2129896,
+    "weight_dtype_dominant": "float16",
+    "ir_version": 7,
+    "opset": [
+      [
+        "ai.onnx",
+        13
+      ],
+      [
+        "ai.onnx.ml",
+        2
+      ]
+    ],
+    "macs": 21502057,
+    "flops": 43004114,
+    "macs_M": 21.502,
+    "flops_M": 43.004
+  },
+  "cold_start_ms": 630.187158,
+  "latency": {
+    "n": 100,
+    "mean_ms": 2.27714802,
+    "std_ms": 0.06003947634025231,
+    "min_ms": 1.990263,
+    "max_ms": 2.398166,
+    "p50_ms": 2.2720095,
+    "p90_ms": 2.3458075,
+    "p95_ms": 2.36170465,
+    "p99_ms": 2.3878838599999996,
+    "p999_ms": 2.397137786,
+    "jitter_p99_p50_ms": 0.11587435999999984,
+    "fps": 439.1458048475918
+  },
+  "throughput": {
+    "fps": 439.1458048475918,
+    "samples_per_s": 439.1458048475918
+  },
+  "resources": {
+    "n_samples": 5,
+    "duration_s": 0.0010023117065429688,
+    "power_mw_mean": 5501.6,
+    "power_mw_peak": 5716.0,
+    "power_mw_min": 5348.0,
+    "power_mw_p95": 5678.4,
+    "power_mw_avg_reported": 5561.4,
+    "cpu_pct_mean": 5.8,
+    "cpu_pct_peak": 13.0,
+    "gpu_pct_mean": 36.0,
+    "gpu_pct_peak": 76.0,
+    "ram_mb_mean": 3175.0,
+    "ram_mb_peak": 3175.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 47.968,
+      "soc2": 47.5,
+      "soc0": 47.687,
+      "gpu": 47.531,
+      "tj": 48.531,
+      "soc1": 48.531
+    },
+    "temp_avg_C": {
+      "cpu": 47.7932,
+      "soc2": 47.437400000000004,
+      "soc0": 47.6182,
+      "gpu": 47.3746,
+      "tj": 48.4246,
+      "soc1": 48.4246
+    }
+  },
+  "energy_per_inference_mJ": 12.527957546832003,
+  "fps_per_watt": 79.82147099890791,
+  "accuracy": null,
+  "status": "ok"
+}

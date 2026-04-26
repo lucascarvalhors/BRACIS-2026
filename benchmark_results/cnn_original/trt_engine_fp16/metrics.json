@@ -1,0 +1,80 @@
+{
+  "task": "cnn_original",
+  "family": "baseline",
+  "config": "trt_engine_fp16",
+  "backend": "trt_engine",
+  "precision": "fp16",
+  "provider": "",
+  "description": "trtexec engine FP16 (standalone)",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "model": {
+    "onnx_file": "modelo_CNN_original_v3_fp16.engine",
+    "size_bytes": 4525212,
+    "size_mb": 4.525212,
+    "n_params": null,
+    "engine": true
+  },
+  "cold_start_ms": 210.441452,
+  "latency": {
+    "n": 100,
+    "mean_ms": 2.75407179,
+    "std_ms": 0.2554554114514393,
+    "min_ms": 2.567115,
+    "max_ms": 4.131768,
+    "p50_ms": 2.6261704999999997,
+    "p90_ms": 3.0827504,
+    "p95_ms": 3.25184775,
+    "p99_ms": 3.536920560000003,
+    "p999_ms": 4.072283256000007,
+    "jitter_p99_p50_ms": 0.9107500600000034,
+    "fps": 363.0987411551825
+  },
+  "throughput": {
+    "fps": 363.0987411551825,
+    "samples_per_s": 363.0987411551825
+  },
+  "resources": {
+    "n_samples": 6,
+    "duration_s": 0.0005769729614257812,
+    "power_mw_mean": 5504.0,
+    "power_mw_peak": 5755.0,
+    "power_mw_min": 5268.0,
+    "power_mw_p95": 5725.5,
+    "power_mw_avg_reported": 5498.333333333333,
+    "cpu_pct_mean": 8.444444444444445,
+    "cpu_pct_peak": 16.5,
+    "gpu_pct_mean": 30.0,
+    "gpu_pct_peak": 54.0,
+    "ram_mb_mean": 4212.0,
+    "ram_mb_peak": 4212.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 48.968,
+      "soc2": 48.5,
+      "soc0": 48.843,
+      "gpu": 48.656,
+      "tj": 49.656,
+      "soc1": 49.656
+    },
+    "temp_avg_C": {
+      "cpu": 48.7244,
+      "soc2": 48.473333333333336,
+      "soc0": 48.76220000000001,
+      "gpu": 48.34866666666667,
+      "tj": 49.57783333333333,
+      "soc1": 49.57783333333333
+    }
+  },
+  "energy_per_inference_mJ": 15.158411132159996,
+  "fps_per_watt": 65.96997477383404,
+  "accuracy": null,
+  "status": "ok"
+}

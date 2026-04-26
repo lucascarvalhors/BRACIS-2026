@@ -1,0 +1,87 @@
+{
+  "task": "mobilenet_v3_kan",
+  "family": "mobilenet",
+  "config": "trt_engine_int8",
+  "backend": "trt_engine",
+  "precision": "int8",
+  "provider": "",
+  "description": "trtexec engine INT8 (com cache calib)",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "model": {
+    "onnx_file": "model_CNN_KAN_MAFAULDA_V2_int8.engine",
+    "size_bytes": 3777644,
+    "size_mb": 3.777644,
+    "n_params": null,
+    "engine": true
+  },
+  "cold_start_ms": 57.723705,
+  "latency": {
+    "n": 100,
+    "mean_ms": 7.885610250000001,
+    "std_ms": 0.10462192068175238,
+    "min_ms": 7.692866,
+    "max_ms": 8.265293,
+    "p50_ms": 7.8711850000000005,
+    "p90_ms": 8.0056266,
+    "p95_ms": 8.0305101,
+    "p99_ms": 8.19721961,
+    "p999_ms": 8.258485661,
+    "jitter_p99_p50_ms": 0.3260346099999989,
+    "fps": 126.81326724206284
+  },
+  "throughput": {
+    "fps": 126.81326724206284,
+    "samples_per_s": 126.81326724206284
+  },
+  "resources": {
+    "n_samples": 11,
+    "duration_s": 0.0011050701141357422,
+    "power_mw_mean": 5631.272727272727,
+    "power_mw_peak": 5943.0,
+    "power_mw_min": 5299.0,
+    "power_mw_p95": 5923.5,
+    "power_mw_avg_reported": 5526.545454545455,
+    "cpu_pct_mean": 10.409090909090908,
+    "cpu_pct_peak": 15.0,
+    "gpu_pct_mean": 49.81818181818182,
+    "gpu_pct_peak": 67.0,
+    "ram_mb_mean": 4141.0,
+    "ram_mb_peak": 4141.0,
+    "ram_mb_total": 7607,
+    "temp_max_C": {
+      "cpu": 49.718,
+      "soc2": 49.312,
+      "soc0": 49.687,
+      "gpu": 49.531,
+      "tj": 50.281,
+      "soc1": 50.281
+    },
+    "temp_avg_C": {
+      "cpu": 49.49090909090909,
+      "soc2": 49.204181818181816,
+      "soc0": 49.48836363636363,
+      "gpu": 49.144545454545444,
+      "tj": 50.19281818181819,
+      "soc1": 50.19281818181819
+    }
+  },
+  "energy_per_inference_mJ": 44.40602193872728,
+  "fps_per_watt": 22.519468223923077,
+  "accuracy": {
+    "accuracy_top1": 0.519,
+    "accuracy_top3": 0.76,
+    "f1_macro": 0.5090299261140431,
+    "f1_weighted": 0.5182125728826009,
+    "precision_macro": 0.6368570808511533,
+    "recall_macro": 0.5060213647732441
+  },
+  "status": "ok"
+}

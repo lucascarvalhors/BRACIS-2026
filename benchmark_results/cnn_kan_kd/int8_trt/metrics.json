@@ -1,0 +1,21 @@
+{
+  "task": "cnn_kan_kd",
+  "family": "kan",
+  "config": "int8_trt",
+  "backend": "ort",
+  "precision": "int8",
+  "provider": "trt",
+  "description": "ONNX INT8 (PTQ) + TensorrtExecutionProvider",
+  "n_runs": 100,
+  "warmup": 20,
+  "n_total_samples": 1000,
+  "host": {
+    "platform": "Linux-5.15.185-tegra-aarch64-with-glibc2.35",
+    "python": "3.10.12",
+    "machine": "aarch64",
+    "n_cpu": 6
+  },
+  "status": "error",
+  "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : Load model from /home/jetson-nano-super/BRACIS-2026/models/cnn_kan_kd/model_CNN_KAN_Student_KD_MAFAULDA_V3_int8.onnx failed:This is an invalid model. Type Error: Type 'tensor(float16)' of input parameter (CNN_KAN_Student/b10_student_expand/Conv1D/ExpandDims_1:0_scale) of operator (DequantizeLinear) in node (CNN_KAN_Student/b10_student_expand/Conv1D/ExpandDims_1:0_DequantizeLinear) is invalid.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jetson-nano-super/BRACIS-2026/scripts/benchmark_full.py\", line 304, in benchmark_one\n    sess, onnx_used, actual_prov = build_ort_session(cfg, run_cfg)\n  File \"/home/jetson-nano-super/BRACIS-2026/scripts/benchmark_full.py\", line 141, in build_ort_session\n    sess = ort.InferenceSession(str(onnx_path), sess_opts, providers=providers)\n  File \"/home/jetson-nano-super/.local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 471, in __init__\n    self._create_inference_session(providers, provider_options, disabled_optimizers)\n  File \"/home/jetson-nano-super/.local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 559, in _create_inference_session\n    sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)\nonnxruntime.capi.onnxruntime_pybind11_state.InvalidGraph: [ONNXRuntimeError] : 10 : INVALID_GRAPH : Load model from /home/jetson-nano-super/BRACIS-2026/models/cnn_kan_kd/model_CNN_KAN_Student_KD_MAFAULDA_V3_int8.onnx failed:This is an invalid model. Type Error: Type 'tensor(float16)' of input parameter (CNN_KAN_Student/b10_student_expand/Conv1D/ExpandDims_1:0_scale) of operator (DequantizeLinear) in node (CNN_KAN_Student/b10_student_expand/Conv1D/ExpandDims_1:0_DequantizeLinear) is invalid.\n"
+}

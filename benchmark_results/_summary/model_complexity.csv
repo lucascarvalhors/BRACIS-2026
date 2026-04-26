@@ -1,0 +1,17 @@
+family,flops,flops_M,macs,macs_M,macs_by_op_json,n_params,onnx_file,size_mb,task
+baseline,43004114,43.004,21502057,21.502,"{""Conv"": 19108224, ""Add"": 197033, ""Mul"": 98496, ""MatMul"": 2098304}",2129896,modelo_CNN_original_v3.onnx,4.272,cnn_original
+baseline,43004032,43.004,21502016,21.502,"{""Conv"": 19108224, ""Add"": 196992, ""Mul"": 98496, ""Gemm"": 2098304}",2130488,modelo_CNN_original_v3_int8.onnx,4.274,cnn_original
+edge,314609132,314.609,157304566,157.305,"{""MatMul"": 70632, ""Add"": 398542, ""Mul"": 148032, ""Conv"": 156687360}",193768,model_edge_CNN_otimizada_V5.onnx,0.783,cnn_optimized
+edge,314609132,314.609,157304566,157.305,"{""Conv"": 156687360, ""Add"": 398542, ""Mul"": 148032, ""MatMul"": 70632}",193768,model_edge_CNN_otimizada_V5_fp16.onnx,0.398,cnn_optimized
+edge,314608848,314.609,157304424,157.304,"{""Gemm"": 70632, ""Conv"": 156687360, ""Mul"": 148032, ""Add"": 398400}",195824,model_edge_CNN_otimizada_V5_int8.onnx,0.243,cnn_optimized
+kan,130467266,130.467,65233633,65.234,"{""Conv"": 62544896, ""Mul"": 1408576, ""Add"": 937073, ""MatMul"": 338552, ""Sub"": 4536}",1018155,model_CNN_KAN_MAFAULDA_V1.onnx,4.178,cnn_kan_interpretability
+kan,130467266,130.467,65233633,65.234,"{""Conv"": 62544896, ""Mul"": 1408576, ""Add"": 937073, ""MatMul"": 338552, ""Sub"": 4536}",1018155,model_CNN_KAN_MAFAULDA_V1_fp16.onnx,2.18,cnn_kan_interpretability
+kan,130471650,130.472,65235825,65.236,"{""Gemm"": 330560, ""Conv"": 62544896, ""Mul"": 1410182, ""Add"": 936217, ""Sub"": 5312, ""MatMul"": 8658}",1042575,model_CNN_KAN_MAFAULDA_V1_int8.onnx,1.649,cnn_kan_interpretability
+kan,84113116,84.113,42056558,42.057,"{""Conv"": 39910400, ""Mul"": 1165580, ""Add"": 770402, ""MatMul"": 206144, ""Sub"": 4032}",655801,model_CNN_KAN_Student_KD_MAFAULDA_V3.onnx,1.472,cnn_kan_kd
+kan,84121982,84.122,42060991,42.061,"{""Gemm"": 197408, ""Conv"": 39910400, ""Mul"": 1168154, ""Add"": 770077, ""Sub"": 5280, ""MatMul"": 9672}",667221,model_CNN_KAN_Student_KD_MAFAULDA_V3_int8.onnx,1.756,cnn_kan_kd
+mobilenet,260861182,260.861,130430591,130.431,"{""Conv"": 125417472, ""Mul"": 2800284, ""Add"": 1869263, ""MatMul"": 343572}",973049,model_MobileNetV3_1D_Jetson.onnx,3.965,mobilenet_v3_standard
+mobilenet,260861182,260.861,130430591,130.431,"{""Conv"": 125417472, ""Mul"": 2800284, ""Add"": 1869263, ""MatMul"": 343572}",973049,model_MobileNetV3_1D_Jetson_fp16.onnx,2.047,mobilenet_v3_standard
+mobilenet,260858520,260.859,130429260,130.429,"{""Gemm"": 343572, ""Conv"": 125417472, ""Mul"": 2800284, ""Add"": 1867932}",997475,model_MobileNetV3_1D_Jetson_int8.onnx,1.458,mobilenet_v3_standard
+mobilenet,131308170,131.308,65654085,65.654,"{""Conv"": 62954496, ""Mul"": 1415732, ""Add"": 940497, ""MatMul"": 337216, ""Sub"": 6144}",1011363,model_CNN_KAN_MAFAULDA_V2.onnx,4.152,mobilenet_v3_kan
+mobilenet,131308170,131.308,65654085,65.654,"{""Conv"": 62954496, ""Mul"": 1415732, ""Add"": 940497, ""MatMul"": 337216, ""Sub"": 6144}",1011363,model_CNN_KAN_MAFAULDA_V2_fp16.onnx,2.167,mobilenet_v3_kan
+mobilenet,131309940,131.31,65654970,65.655,"{""Gemm"": 331840, ""Conv"": 62954496, ""Mul"": 1416766, ""Add"": 939468, ""Sub"": 6646, ""MatMul"": 5754}",1035959,model_CNN_KAN_MAFAULDA_V2_int8.onnx,1.643,mobilenet_v3_kan
